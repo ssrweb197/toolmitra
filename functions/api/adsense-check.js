@@ -2,8 +2,14 @@ const clean = s => String(s||"").replace(/<script[\s\S]*?<\/script>/gi," ").repl
 const wc = s => clean(s).split(/\s+/).filter(Boolean).length;
 const getMeta = (html,name) => {
  const tags=[...html.matchAll(/<meta\b[^>]*>/gi)].map(x=>x[0]);
- const t=tags.find(x=>x.toLowerCase().includes('name="'+name.toLowerCase()+'"')||x.toLowerCase().includes("name='"+name.toLowerCase()+"'"))||"";
- return (t.match(/content=["']([^"']*)/i)||[])[1]||"";
+ for (const tag of tags) {
+   const attrs = {};
+   for (const m of tag.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
+     attrs[m[1].toLowerCase()] = m[2] ?? m[3] ?? m[4] ?? "";
+   }
+   if ((attrs.name || "").toLowerCase() === name.toLowerCase()) return attrs.content || "";
+ }
+ return "";
 };
 const privateHost = h => {
  const x=String(h||"").toLowerCase();
@@ -60,7 +66,7 @@ async function handler(req,res){
  ck(T,"Website is reachable",home.ok,"Homepage returned HTTP "+home.status+".","Check hosting, DNS and server availability.","critical");
  ck(T,"HTTPS / valid TLS",target.protocol==="https:","Submitted URL uses "+target.protocol.replace(":","").toUpperCase()+".","Enable HTTPS and redirect HTTP to HTTPS.","high");
  ck(T,"Homepage response time",home.ms<2500,"Server response took "+home.ms+" ms; not a full Core Web Vitals test.","Review hosting, caching and server response time.","normal",true);
- ck(T,"Basic security headers",secHeaders>=2,secHeaders+" of 4 common security headers detected.","Review CSP, X-Content-Type-Options, Referrer-Policy and HSTS.","normal",true);
+ ck(T,"Basic security headers",secHeaders===4,secHeaders+" of 4 common security headers detected."+(secHeaders===4?" All checked headers are present.":" Some recommended headers are missing; this is a partial result, not a full pass."),"Review CSP, X-Content-Type-Options, Referrer-Policy and HSTS.","normal",true);
  ck(T,"Favicon",favicon,favicon?"Favicon link detected.":"No favicon link detected.","Add a favicon and link it from the page head.","low",true);
  ck(T,"HTML language attribute",!!lang,lang?"HTML language is "+lang+".":"No html lang attribute detected.","Set an accurate lang attribute, e.g. lang=en.","normal",true);
  ck(T,"Mobile viewport",viewport,viewport?"Viewport meta tag found.":"No viewport meta tag detected.","Add a responsive viewport meta tag.","high",true);
