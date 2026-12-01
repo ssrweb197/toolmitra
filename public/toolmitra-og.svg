@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">ToolMitra — Free Online Tools</title>
+<desc id="desc">Free online tools for SEO, website health, text and everyday web tasks.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#122f3d"/><stop offset="1" stop-color="#087b5b"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9b12"/><stop offset="1" stop-color="#f02b12"/></linearGradient></defs>
+<rect width="1200" height="630" fill="#f5f8fc"/><rect x="30" y="30" width="1140" height="570" rx="38" fill="url(#bg)"/>
+<circle cx="1030" cy="100" r="250" fill="#ffffff" opacity=".045"/><circle cx="1110" cy="550" r="220" fill="#ffffff" opacity=".04"/>
+<rect x="105" y="112" width="92" height="92" rx="22" fill="url(#accent)"/><path d="M127 137h48v12h-18v43h-13v-43h-17z" fill="#fff"/>
+<text x="222" y="180" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="800" fill="#24b27e">Tool</text><text x="345" y="180" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="800" fill="#fff">Mitra</text>
+<rect x="860" y="126" width="205" height="64" rx="32" fill="#d9f7e9"/><text x="962" y="166" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="800" fill="#087b54">FREE TOOLS</text>
+<text x="105" y="325" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="800" fill="#fff">Free Online Tools</text><text x="105" y="405" font-family="Arial,Helvetica,sans-serif" font-size="54" font-weight="800" fill="#9be7c6">for everyday web tasks</text>
+<text x="108" y="485" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#dce8ef">SEO  •  Website Health  •  Text  •  Images</text><text x="108" y="548" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#b8cbd4">toolmitra.pages.dev</text></svg>
