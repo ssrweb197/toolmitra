@@ -141,6 +141,40 @@ header{height:74px;position:sticky;top:0;z-index:20;background:#fff;border-botto
   body.tm-menu-open{overflow:hidden}
 }
 
+
+/* ToolMitra colourful responsive footer */
+.tm-footer{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:48px 20px 22px;text-align:left;
+ color:#dce8f6;
+ background:linear-gradient(135deg,#101e37 0%,#142b49 48%,#123b3d 100%);
+ border-top:5px solid transparent;
+ border-image:linear-gradient(90deg,#ff8a24,#19b77a,#2788e8,#9b72df) 1;
+}
+.tm-footer:before,.tm-footer:after{
+ content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none;
+}
+.tm-footer:before{width:310px;height:250px;right:-90px;top:-130px;background:radial-gradient(circle,rgba(28,183,126,.27),transparent 70%)}
+.tm-footer:after{width:280px;height:240px;left:-110px;bottom:-150px;background:radial-gradient(circle,rgba(48,132,232,.28),transparent 70%)}
+.tm-footer-inner{max-width:1120px;margin:auto}
+.tm-footer-brand{text-align:center;margin:0 auto 27px}
+.tm-footer-logo{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:29px;font-weight:850;letter-spacing:-1.2px}
+.tm-footer-logo>span:last-child>span{color:#36d49a}
+.tm-footer-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#ff9b27,#ff5a26);color:#fff;font-size:27px;box-shadow:0 7px 22px rgba(255,116,37,.25)}
+.tm-footer-brand p{margin:9px 0 10px;color:#c0cede;font-size:15px}
+.tm-footer-tagline{display:inline-block;padding:7px 14px;border:1px solid rgba(113,220,185,.3);border-radius:30px;background:rgba(35,177,129,.12);color:#72e0b8;font-size:12px;font-weight:750;letter-spacing:.035em}
+.tm-footer-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin:0 auto 28px}
+.tm-footer-links a{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:10px 15px;border:1px solid rgba(198,218,240,.18);border-radius:999px;background:rgba(255,255,255,.07);color:#e0eafa;text-decoration:none;font-size:13px;font-weight:650;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.tm-footer-links a:hover{background:rgba(39,190,139,.2);border-color:rgba(91,225,179,.55);transform:translateY(-2px)}
+.tm-footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:17px;border-top:1px solid rgba(207,224,242,.16);color:#aebed1;font-size:12px}
+@media(max-width:520px){
+ .tm-footer{padding:37px 17px 20px}
+ .tm-footer-brand{margin-bottom:23px}
+ .tm-footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:23px}
+ .tm-footer-links a{padding:11px 7px;text-align:center;font-size:12px}
+ .tm-footer-bottom{justify-content:center;text-align:center;flex-direction:column;gap:5px}
+}
+
 </style>  <meta name="google-site-verification" content="at-Vs7IHz7yNWeQheID5grHQKL-FY39okOE-QiLDeRo" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8708174869828941"
      crossorigin="anonymous"></script>
@@ -240,7 +274,25 @@ header{height:74px;position:sticky;top:0;z-index:20;background:#fff;border-botto
 <a class="tm-tool-card" href="/tools/schema-generator.html"><span class="tm-icon">🧩</span><b>Schema Markup Generator</b><small>Create structured data markup for supported page types.</small></a>
 </div></div></div></section>
 </main>
-<footer><strong>ToolMitra</strong> · Your Free Toolkit for the Web · © 2026<br><br><a href="/about.html">About</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/contact.html">Contact Us</a><a href="#checker">AdSense Checker</a><a href="https://pdfsmart-hub.netlify.app/" target="_blank" rel="noopener noreferrer">PDFSmart ↗</a> · <a href="/disclaimer.html">Disclaimer</a></footer>
+<footer class="tm-footer">
+  <div class="tm-footer-glow" aria-hidden="true"></div>
+  <div class="tm-footer-inner">
+    <div class="tm-footer-brand">
+      <a class="tm-footer-logo" href="/" aria-label="ToolMitra home"><span class="tm-footer-mark">T</span><span>Tool<span>Mitra</span></span></a>
+      <p>Your Free Toolkit for the Web</p>
+      <span class="tm-footer-tagline">Smart tools. Simple solutions.</span>
+    </div>
+    <div class="tm-footer-links" aria-label="Footer navigation">
+      <a href="/about.html">About</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/contact.html">Contact Us</a>
+      <a href="#checker">AdSense Checker</a>
+      <a href="https://pdfsmart-hub.netlify.app/" target="_blank" rel="noopener noreferrer">PDFSmart ↗</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+    </div>
+    <div class="tm-footer-bottom"><span>© 2026 ToolMitra. All rights reserved.</span><span>Made to make the web easier.</span></div>
+  </div>
+</footer>
 <script>
 const $=id=>document.getElementById(id);
 let reportData=null,currentFilter="all";
