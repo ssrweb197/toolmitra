@@ -6,7 +6,11 @@
 <title>Free AdSense Readiness Checker | ToolMitra</title>
 <meta name="description" content="Check your website's preliminary AdSense readiness with ToolMitra. Review SEO, privacy policy, content quality, crawlability and navigation with a free detailed report.">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#15966a">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/toolmitra-icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolMitra">
 <meta property="og:title" content="Free AdSense Readiness Checker | ToolMitra">
@@ -175,6 +179,19 @@ header{height:74px;position:sticky;top:0;z-index:20;background:#fff;border-botto
  .tm-footer-bottom{justify-content:center;text-align:center;flex-direction:column;gap:5px}
 }
 
+
+/* ToolMitra install app card */
+.tm-install-card{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px auto 26px;padding:17px 20px;max-width:1160px;border:1px solid #bde7d7;border-radius:18px;background:linear-gradient(110deg,#e9faf3 0%,#effafc 55%,#f2efff 100%);box-shadow:0 10px 28px rgba(21,150,106,.08)}
+.tm-install-copy{display:flex;align-items:center;gap:13px;min-width:0}
+.tm-install-mark{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#15966a,#257dc0);color:#fff;font-size:24px}
+.tm-install-copy strong{display:block;color:#14233d;font-size:16px}
+.tm-install-copy small{display:block;color:#68788f;font-size:13px;margin-top:3px}
+.tm-install-actions{display:flex;gap:9px;flex-wrap:wrap}
+.tm-install-btn,.tm-install-help{border:0;border-radius:11px;padding:12px 17px;font-weight:800;font-size:14px;cursor:pointer}
+.tm-install-btn{background:linear-gradient(135deg,#15966a,#0a7654);color:#fff;box-shadow:0 5px 14px rgba(21,150,106,.18)}
+.tm-install-help{background:#fff;color:#176c8e;border:1px solid #cde6ed}
+.tm-install-card[hidden]{display:none!important}
+@media(max-width:650px){.tm-install-card{margin:17px 16px 22px;padding:15px;align-items:flex-start;flex-direction:column}.tm-install-copy strong{font-size:15px}.tm-install-actions{width:100%}.tm-install-actions button{flex:1}}
 </style>  <meta name="google-site-verification" content="at-Vs7IHz7yNWeQheID5grHQKL-FY39okOE-QiLDeRo" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8708174869828941"
      crossorigin="anonymous"></script>
@@ -244,6 +261,10 @@ header{height:74px;position:sticky;top:0;z-index:20;background:#fff;border-botto
 <div><div class="eyebrow">Free independent website check</div><h1>Is your website ready for <em>AdSense?</em></h1><p>Review technical SEO, important policy pages, content signals and visitor experience. Get a detailed score, priority fixes and a practical report before you apply.</p><div class="trust"><span>Free to use</span><span>No signup required</span><span>Detailed checklist</span></div></div>
 <div class="scan-card" id="checker"><div class="tool-orbit" aria-label="ToolMitra tools animation"><span class="tool-float">🧮</span><span class="tool-float">📄</span><span class="tool-float">🖼️</span><span class="tool-float">📊</span></div><div class="scan-head"><strong>AdSense readiness scan</strong><span class="free">● FREE CHECK</span></div><form id="checkForm"><label for="siteUrl">Your website URL</label><input id="siteUrl" type="url" placeholder="https://yourwebsite.com" required><button class="primary" id="checkBtn">Check AdSense readiness&nbsp; →</button></form><p class="note">We review publicly accessible pages and signals. The scan samples a limited number of internal links; it is a preliminary guide, not a Google decision.</p><div class="mini"><div><b>35+</b><small>Review points</small></div><div><b>5</b><small>Categories</small></div><div><b>Free</b><small>No account</small></div></div></div>
 </section></div>
+<section class="tm-install-card" id="tmInstallCard" aria-label="Install ToolMitra">
+  <div class="tm-install-copy"><span class="tm-install-mark">🧰</span><div><strong>Take ToolMitra with you</strong><small>Install it on your home screen for quick access to useful tools.</small></div></div>
+  <div class="tm-install-actions"><button class="tm-install-btn" id="tmInstallBtn" type="button">↓ Install ToolMitra</button><button class="tm-install-help" id="tmInstallHelp" type="button">How to install</button></div>
+</section>
 <section id="results" aria-live="polite"><div class="report">
 <div class="report-head"><h2>AdSense readiness report</h2><div class="actions"><button class="action solid" id="pdfBtn" title="Open the print dialog and choose Save as PDF">↓ Download PDF</button><button class="action" id="shareBtn">Share report</button><button class="action" id="copyBtn">Copy summary</button><button class="action" id="anotherBtn">Check another site</button></div><span id="actionFeedback" role="status" aria-live="polite" style="font-size:12px;color:#0a7654"></span></div>
 <div class="summary-card" id="summaryCard">
@@ -388,4 +409,25 @@ $("anotherBtn").addEventListener("click",()=>{$("siteUrl").value="";$("results")
 })();
 </script>
 
+<script id="tm-pwa-install">
+(()=> {
+ const card=document.getElementById('tmInstallCard');
+ const installBtn=document.getElementById('tmInstallBtn');
+ const helpBtn=document.getElementById('tmInstallHelp');
+ if(!card||!installBtn||!helpBtn)return;
+ let deferredPrompt=null;
+ const isInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ if(isInstalled())card.hidden=true;
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;});
+ installBtn.addEventListener('click',async()=>{
+   if(!deferredPrompt){alert('Android (Chrome): Open the browser menu (⋮) and choose “Install app” or “Add to Home screen”. iPhone (Safari): Tap Share, then “Add to Home Screen”.');return;}
+   const promptEvent=deferredPrompt;deferredPrompt=null;
+   await promptEvent.prompt();
+   await promptEvent.userChoice;
+ });
+ helpBtn.addEventListener('click',()=>alert('Android: Open ToolMitra in Chrome, tap the menu (⋮), then choose “Install app” or “Add to Home screen”. iPhone: Open in Safari, tap Share, then “Add to Home Screen”.'));
+ window.addEventListener('appinstalled',()=>{card.hidden=true;});
+ if('serviceWorker' in navigator && location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+})();
+</script>
 </body></html>
