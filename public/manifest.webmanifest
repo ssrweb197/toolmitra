@@ -1,0 +1,19 @@
+{
+  "name": "ToolMitra — Free Online Tools",
+  "short_name": "ToolMitra",
+  "description": "Discover useful free online tools, website checkers and practical guides.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f8fc",
+  "theme_color": "#15966a",
+  "icons": [
+    {
+      "src": "/toolmitra-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
